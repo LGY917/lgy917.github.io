@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="7" fill="#a83b2c"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="4.5" fill="none" stroke="#fdf6ec" stroke-opacity=".35" stroke-width="1.5"/>
+  <text x="32" y="46" text-anchor="middle" font-family="Songti SC, STSong, SimSun, serif" font-size="38" fill="#fdf6ec">李</text>
+</svg>

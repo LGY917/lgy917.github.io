@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李冠毅 · 分数阶偏微分方程数值方法</title>
+<meta name="description" content="李冠毅，山东大学数学与统计学院计算数学硕士研究生。研究分数阶偏微分方程的高精度数值格式与物理信息神经网络（PINNs）。">
+<meta name="author" content="李冠毅 (Li Guanyi)">
+<meta name="theme-color" content="#f8f5ee">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="李冠毅 · Li Guanyi">
+<meta property="og:description" content="Numerical methods for fractional PDEs and physics-informed neural networks.">
+<meta property="og:url" content="https://lgy917.github.io/">
+<meta property="og:image" content="https://lgy917.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="李冠毅 · Li Guanyi">
+<meta name="twitter:description" content="Numerical methods for fractional PDEs and physics-informed neural networks.">
+<meta name="twitter:image" content="https://lgy917.github.io/assets/img/og.png">
+<link rel="canonical" href="https://lgy917.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "李冠毅",
+  "alternateName": "Li Guanyi",
+  "email": "mailto:202618375@mail.sdu.edu.cn",
+  "url": "https://lgy917.github.io/",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Shandong University" },
+  "sameAs": ["https://github.com/LGY917"],
+  "knowsAbout": ["Fractional partial differential equations", "Numerical analysis", "Finite difference methods", "Physics-informed neural networks"]
+}
+</script>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="李冠毅 · 首页">
+      <span class="seal" aria-hidden="true">李</span>
+      <span class="brand-name"><span class="zh">李冠毅</span><span class="en">Li Guanyi</span></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
+      <a href="#research"><span class="zh">研究</span><span class="en">Research</span></a>
+      <a href="#work"><span class="zh">论文与项目</span><span class="en">Work</span></a>
+      <a href="#contact"><span class="zh">联系</span><span class="en">Contact</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="切换语言 / Switch language">
+        <span class="lang-zh">EN</span><span class="lang-en">中文</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="打开菜单 / Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">
+          <span class="zh">计算数学 · 分数阶偏微分方程 · PINN</span>
+          <span class="en">Computational mathematics · Fractional PDEs · PINNs</span>
+        </p>
+
+        <h1>
+          <span class="zh">李冠毅</span>
+          <span class="en">Li Guanyi</span>
+        </h1>
+        <p class="latin-name"><span class="zh">Li Guanyi</span><span class="en">李冠毅</span></p>
+
+        <p class="role">
+          <span class="zh">山东大学 数学与统计学院<br>计算数学 · 硕士研究生（2026 级）</span>
+          <span class="en">M.S. in Computational Mathematics, 2026<br>School of Mathematics and Statistics, Shandong University</span>
+        </p>
+
+        <p class="lede">
+          <span class="zh">我为分数阶偏微分方程设计稳定、高精度的数值格式，也训练物理信息神经网络去求解它们。关心的核心问题是：非局部算子带来的历史记忆，究竟如何影响解的精度、稳定性与计算代价。</span>
+          <span class="en">I design stable, high-order numerical schemes for fractional partial differential equations, and train physics-informed neural networks to solve them. The question at the centre of my work: how does the memory carried by nonlocal operators shape accuracy, stability and computational cost?</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:202618375@mail.sdu.edu.cn">
+            <span class="zh">写邮件</span><span class="en">Email me</span>
+          </a>
+          <a class="btn" href="https://github.com/LGY917" target="_blank" rel="noopener">
+            GitHub<span class="arr" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-quiet" href="#work">
+            <span class="zh">论文与项目</span><span class="en">Publications</span>
+          </a>
+        </div>
+
+        <dl class="hero-meta">
+          <div>
+            <dt><span class="zh">邮箱</span><span class="en">Email</span></dt>
+            <dd>202618375@mail.sdu.edu.cn</dd>
+          </div>
+          <div>
+            <dt><span class="zh">所在地</span><span class="en">Location</span></dt>
+            <dd><span class="zh">山东 · 济南</span><span class="en">Jinan, Shandong, China</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="hero-figure">
+        <div class="fig-head">
+          <span class="fig-tag">FIG. 1</span>
+          <span class="fig-eq">∂<sup>α</sup>u / ∂t<sup>α</sup> = λ ∂<sup>2</sup>u / ∂x<sup>2</sup></span>
+        </div>
+        <img src="assets/img/subdiffusion.svg" width="640" height="430"
+             alt="时间分数阶扩散方程在 t = 2 的数值解曲线，α 取 0.4、0.7、1.0 / Numerical solutions of a time-fractional diffusion equation at t = 2 for α = 0.4, 0.7 and 1.0">
+        <figcaption>
+          <span class="zh">时间分数阶扩散方程在 t = 2 的数值解，参数 λ = π<sup>−2</sup>，初值 sin(πx)，时间离散采用 L1 格式。α 越小，记忆越强，衰减越慢。</span>
+          <span class="en">Numerical solutions of a time-fractional diffusion equation at t = 2, with λ = π<sup>−2</sup>, initial data sin(πx) and the L1 scheme in time. Smaller α means stronger memory and slower relaxation.</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap keyword-row" aria-hidden="true">
+      <span>Fractional PDEs</span><span>L1 scheme</span><span>Grünwald–Letnikov</span><span>Anomalous diffusion</span><span>Physics-informed neural networks</span><span>Reliability</span>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about">
+    <div class="wrap section-grid">
+      <div class="section-label reveal">
+        <span class="idx">01</span>
+        <h2><span class="zh">关于</span><span class="en">About</span></h2>
+        <p class="section-note"><span class="zh">一个做数值分析的人</span><span class="en">A numerical analyst in the making</span></p>
+      </div>
+
+      <div class="section-body">
+        <div class="prose reveal">
+          <p class="zh">我现在在山东大学数学与统计学院攻读计算数学硕士学位，本科同样毕业于山东大学数学与应用数学专业。我的研究围绕分数阶偏微分方程展开：一方面，构造高精度且稳定的有限差分格式，处理分数阶导数固有的非局部性与历史记忆；另一方面，尝试用物理信息神经网络（PINNs）直接求解这类方程，并尽量客观地比较它与传统格式在精度、效率和适用范围上的差别。</p>
+          <p class="zh">除了格式本身，我同样在意数值实验的可复现性——收敛阶、CPU 时间与误差曲线，最好都能被别人用同一份代码重新画出来。</p>
+
+          <p class="en">I am a master's student in Computational Mathematics at the School of Mathematics and Statistics, Shandong University, where I also completed my B.Sc. in Mathematics and Applied Mathematics. My work sits between numerical analysis and scientific machine learning. On one side, I build high-order, stable finite-difference schemes that cope with the nonlocality and history dependence of fractional derivatives. On the other, I study physics-informed neural networks (PINNs) as direct solvers for the same equations, and try to compare them fairly with classical schemes in accuracy, efficiency and range of applicability.</p>
+          <p class="en">Beyond the schemes themselves, I care about reproducibility: convergence orders, CPU times and error curves should be reconstructible from the same code by someone else.</p>
+        </div>
+
+        <dl class="facts reveal">
+          <div>
+            <dt><span class="zh">教育</span><span class="en">Education</span></dt>
+            <dd>
+              <span class="zh">山东大学 · 计算数学 硕士<br><span class="muted">2026 – 2029（在读）</span></span>
+              <span class="en">M.S. Computational Mathematics, Shandong University<br><span class="muted">2026 – 2029</span></span>
+            </dd>
+          </div>
+          <div>
+            <dt><span class="zh">本科</span><span class="en">B.Sc.</span></dt>
+            <dd>
+              <span class="zh">山东大学 · 数学与应用数学<br><span class="muted">2022 – 2026 · GPA 前 3.5%</span></span>
+              <span class="en">B.Sc. Mathematics and Applied Mathematics, Shandong University<br><span class="muted">2022 – 2026 · top 3.5% of class</span></span>
+            </dd>
+          </div>
+          <div>
+            <dt><span class="zh">方向</span><span class="en">Focus</span></dt>
+            <dd>
+              <span class="zh">分数阶 PDE 数值解 · 有限差分 · PINNs</span>
+              <span class="en">Fractional PDEs · Finite differences · PINNs</span>
+            </dd>
+          </div>
+          <div>
+            <dt><span class="zh">工具</span><span class="en">Tools</span></dt>
+            <dd>Python · PyTorch · NumPy / SciPy · C++ · MATLAB · LaTeX</dd>
+          </div>
+        </dl>
+
+        <div class="honors reveal">
+          <h3><span class="zh">荣誉</span><span class="en">Honors</span></h3>
+          <ul>
+            <li><span class="zh">全国大学生数学竞赛 · 山东省二等奖</span><span class="en">Provincial Second Prize, Chinese Mathematics Competitions</span></li>
+            <li><span class="zh">全国大学生数学建模竞赛 · 山东省二等奖</span><span class="en">Provincial Second Prize, China Undergraduate Mathematical Contest in Modeling</span></li>
+            <li><span class="zh">山东大学优秀学生三等奖学金</span><span class="en">Third-class Academic Scholarship, Shandong University</span></li>
+            <li><span class="zh">山东大学数学建模竞赛 · 三等奖</span><span class="en">Third Prize, SDU Mathematical Modeling Contest</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section class="section" id="research">
+    <div class="wrap section-grid">
+      <div class="section-label reveal">
+        <span class="idx">02</span>
+        <h2><span class="zh">研究</span><span class="en">Research</span></h2>
+        <p class="section-note"><span class="zh">格式、记忆与学习</span><span class="en">Schemes, memory, learning</span></p>
+      </div>
+
+      <div class="section-body">
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-head"><span class="card-no">01</span><span class="card-rule"></span></div>
+            <h3><span class="zh">分数阶 PDE 的高阶格式</span><span class="en">High-order schemes for fractional PDEs</span></h3>
+            <p>
+              <span class="zh">针对时间与空间分数阶方程，研究 L1、移位 Grünwald–Letnikov、紧致差分与 ADI 格式；关注稳定性条件、收敛阶证明，以及非局部算子带来的存储与计算复杂度。</span>
+              <span class="en">L1, shifted Grünwald–Letnikov, compact and ADI schemes for time- and space-fractional equations — stability conditions, convergence proofs, and the memory and cost imposed by nonlocal operators.</span>
+            </p>
+            <ul class="chips"><li>L1</li><li>Grünwald–Letnikov</li><li>Compact difference</li><li>Convergence</li></ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-head"><span class="card-no">02</span><span class="card-rule"></span></div>
+            <h3><span class="zh">粘弹性与反常扩散</span><span class="en">Viscoelasticity &amp; anomalous diffusion</span></h3>
+            <p>
+              <span class="zh">以分数阶电缆方程、Rayleigh–Stokes 问题等为模型，分析记忆效应对解的正则性与长期行为的影响，并把格式推广到相关的变系数问题。</span>
+              <span class="en">Cable equations, Rayleigh–Stokes flows and time-fractional diffusion: how memory affects regularity and long-time behaviour, and how the schemes extend to related variable-coefficient problems.</span>
+            </p>
+            <ul class="chips"><li>Cable equation</li><li>Rayleigh–Stokes</li><li>Mittag-Leffler</li></ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-head"><span class="card-no">03</span><span class="card-rule"></span></div>
+            <h3><span class="zh">PINNs 与分数阶算子</span><span class="en">PINNs for fractional operators</span></h3>
+            <p>
+              <span class="zh">在 PyTorch 中搭建物理信息神经网络，把分数阶导数（或其离散、谱近似）嵌入损失函数，考察网络在解正则性较弱时的表现，并与差分格式做对照。</span>
+              <span class="en">Building PINNs in PyTorch that embed fractional derivatives — or their discrete or spectral approximations — into the loss, and testing how they behave when the solution is only weakly regular, with finite differences as the baseline.</span>
+            </p>
+            <ul class="chips"><li>PyTorch</li><li>Automatic differentiation</li><li>Scientific ML</li></ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-head"><span class="card-no">04</span><span class="card-rule"></span></div>
+            <h3><span class="zh">退化建模与剩余寿命</span><span class="en">Degradation modeling &amp; RUL</span></h3>
+            <p>
+              <span class="zh">用分数阶随机过程刻画设备退化轨迹，结合首达时与蒙特卡洛方法给出剩余寿命（RUL）分布，并分析分数阶次 α 与漂移系数对预测的敏感性。</span>
+              <span class="en">Fractional stochastic processes for degradation paths; first-passage times and Monte Carlo estimation of the remaining useful life (RUL), with sensitivity analysis in the fractional order and drift.</span>
+            </p>
+            <ul class="chips"><li>First passage</li><li>Monte Carlo</li><li>Reliability</li></ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section class="section" id="work">
+    <div class="wrap section-grid">
+      <div class="section-label reveal">
+        <span class="idx">03</span>
+        <h2><span class="zh">论文与项目</span><span class="en">Work</span></h2>
+        <p class="section-note"><span class="zh">写过、算过、验证过</span><span class="en">Written, computed, verified</span></p>
+      </div>
+
+      <div class="section-body">
+
+        <article class="pub reveal">
+          <div class="pub-year">2026</div>
+          <div class="pub-main">
+            <p class="pub-kind"><span class="zh">会议论文 · 第一作者</span><span class="en">Conference paper · first author</span></p>
+            <h3>Production Decision Model Based on Dynamic Programming Algorithm</h3>
+            <p class="pub-venue"><span class="zh">CPCI 会议论文集</span><span class="en">CPCI-indexed conference proceedings</span></p>
+            <p class="pub-abstract">
+              <span class="zh">面向多阶段电子产品制造中的检测与拆解决策，建立逆向递推动态规划框架，统一处理质量控制与零件回收策略，并讨论抽样不确定性下的稳健性。</span>
+              <span class="en">A backward dynamic-programming framework for inspection and disassembly decisions in multi-stage electronics manufacturing, unifying quality control with part recovery and discussing robustness under sampling uncertainty.</span>
+            </p>
+            <ul class="chips"><li>Dynamic programming</li><li>Production planning</li></ul>
+          </div>
+        </article>
+
+        <div class="projects">
+
+          <article class="project reveal">
+            <div class="project-meta">
+              <span class="project-year">2026</span>
+              <span class="project-role"><span class="zh">独立完成</span><span class="en">Sole author</span></span>
+            </div>
+            <div class="project-body">
+              <h3><span class="zh">分数阶电缆方程的高精度差分格式</span><span class="en">A high-order scheme for the fractional cable equation</span></h3>
+              <p>
+                <span class="zh">对含 Riemann–Liouville 分数阶导数的电缆方程，时间方向采用二阶移位 Grünwald–Letnikov 格式，非线性源项用二阶后向差分离散，建立线性化全离散有限差分格式；在 Python 中实现并数值验证收敛阶，格式可自然推广至分数阶 Rayleigh–Stokes 问题。</span>
+                <span class="en">For a cable equation with Riemann–Liouville fractional derivatives, a second-order shifted Grünwald–Letnikov discretisation in time and a second-order backward difference for the nonlinear source give a linearised, fully discrete scheme. Implemented in Python with numerically verified convergence orders; the construction extends naturally to fractional Rayleigh–Stokes problems.</span>
+              </p>
+              <ul class="chips"><li>Python</li><li>Finite difference</li><li>Second order in time</li></ul>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-meta">
+              <span class="project-year">2026</span>
+              <span class="project-role"><span class="zh">独立完成</span><span class="en">Sole author</span></span>
+            </div>
+            <div class="project-body">
+              <h3><span class="zh">分数阶随机退化建模与剩余寿命预测</span><span class="en">Fractional degradation modeling and RUL prediction</span></h3>
+              <p>
+                <span class="zh">构建含确定性漂移与随机扩散项的分数阶退化模型，用 L1 格式离散 Caputo 导数并实现显式递推算法；基于首达时定义剩余寿命，以 1000 次蒙特卡洛模拟估计其概率密度与生存函数，系统分析阶次 α 与漂移系数对寿命分布的影响。</span>
+                <span class="en">A fractional degradation model with deterministic drift and stochastic diffusion, discretised by an L1 scheme for the Caputo derivative and solved by explicit recursion. Remaining useful life is defined through the first passage time, with 1000 Monte Carlo runs estimating its density and survival function, and a systematic sensitivity study in the fractional order and drift coefficient.</span>
+              </p>
+              <ul class="chips"><li>L1 scheme</li><li>Monte Carlo</li><li>Survival analysis</li></ul>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-meta">
+              <span class="project-year">2025</span>
+              <span class="project-role"><span class="zh">科研训练</span><span class="en">Research training</span></span>
+            </div>
+            <div class="project-body">
+              <h3><span class="zh">PINN 的搭建、训练与基准测试</span><span class="en">Building, training and benchmarking PINNs</span></h3>
+              <p>
+                <span class="zh">在 PyTorch 中独立实现物理信息神经网络：网络结构、自动微分、损失加权与训练流程；用于求解典型偏微分方程，并考察配点数量、网络宽度与损失权重对误差的影响。</span>
+                <span class="en">An independent PyTorch implementation of PINNs — network architecture, automatic differentiation, loss weighting and the training loop — applied to canonical PDEs, with experiments on how collocation count, network width and loss weights affect the error.</span>
+              </p>
+              <ul class="chips"><li>PyTorch</li><li>PINNs</li><li>Benchmarking</li></ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <p class="contact-kicker"><span class="zh">联系</span><span class="en">Contact</span></p>
+      <h2>
+        <span class="zh">如果你也在做分数阶方程，<br>或者想聊聊数值方法与神经网络，<br>欢迎来信。</span>
+        <span class="en">If you work on fractional equations — or simply want to argue about numerical methods and neural networks — I would be glad to hear from you.</span>
+      </h2>
+      <a class="contact-mail" href="mailto:202618375@mail.sdu.edu.cn">202618375@mail.sdu.edu.cn</a>
+      <div class="contact-links">
+        <a href="https://github.com/LGY917" target="_blank" rel="noopener">GitHub<span class="arr" aria-hidden="true">↗</span></a>
+        <span class="dot" aria-hidden="true">·</span>
+        <span><span class="zh">山东大学 数学与统计学院</span><span class="en">School of Mathematics and Statistics, Shandong University</span></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 <span class="zh">李冠毅</span><span class="en">Li Guanyi</span></p>
+    <p class="footer-note">
+      <span class="zh">手写 HTML 与 CSS，托管于 GitHub Pages。</span>
+      <span class="en">Hand-written HTML and CSS, hosted on GitHub Pages.</span>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
